@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #8b0000;
+            --gold: #d4af37;
+            --snow-white: #fffafa;
+            --dark-green: #013220;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a472a, #013220);
+            color: var(--snow-white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Snowflake Animation */
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+            color: white;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .sub-text {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        /* The Gift Box */
+        .gift-container {
+            margin: 50px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.1);
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: var(--primary-red);
+            position: relative;
+            border: 5px solid #660000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 100%;
+            background: var(--gold);
+            left: 50%;top: 0;
+            transform: translateX(-50%);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            height: 25px;
+            width: 100%;
+            background: var(--gold);
+            top: 50%;left: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Letter Box */
+        .letter {
+            max-width: 600px;
+            background: rgba(255, 250, 250, 0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin: 20px;
+            display: none;
+            animation: fadeIn 2s forwards;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary-red);
+        }
+
+        /* Lights */
+        .lights {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+        }
+
+        .light {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 0.3; filter: blur(2px); }
+            to { opacity: 1; filter: blur(0px); }
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="all-i-want-for-christmas-is-you.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="lights">
+        <div class="light" style="background: red; animation-delay: 0s;"></div>
+        <div class="light" style="background: gold; animation-delay: 0.2s;"></div>
+        <div class="light" style="background: green; animation-delay: 0.4s;"></div>
+        <div class="light" style="background: red; animation-delay: 0.6s;"></div>
+        <div class="light" style="background: gold; animation-delay: 0.8s;"></div>
+        <div class="light" style="background: green; animation-delay: 1s;"></div>
+    </div>
+
+    <div class="hero">
+        <h1>Merry Christmas, My Darling 💖</h1>
+        <p class="sub-text">I have a little surprise for you...</p>
+    </div>
+
+    <div class="gift-container" id="gift" onclick="openGift()">
+        <div class="gift-box"></div>
+        <p style="margin-top: 15px; font-weight: bold; color: var(--gold);">Click to unwrap your gift</p>
+    </div>
+
+    <div class="letter" id="letter">
+        <h2>My Dearest, My Lovely Ashuuu</h2>
+        <p>
+            As the world glows with Christmas lights and the air gets chilly, my heart only grows warmer thinking of you. 
+        </p>
+        <p>
+            I wanted to give you something more than just a physical gift. I wanted to give you a promise. No matter how many seasons pass, no matter where life takes us, <strong>I am always by your side.</strong>
+        </p>
+        <p>
+            Through the quiet moments, the loud celebrations, the challenges, and the joys—you will never have to walk alone. You are my greatest blessing, and being with you is the only Christmas wish I’ll ever need.
+        </p>
+        <div class="signature">
+            Always and forever,<br>
+            Your BBG 💞
+        </div>
+    </div>
+
+    <footer>
+        Made with ❤️ specifically for you.
+    </footer>
+
+    <script>
+        // Create Snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+            
+            document.body.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 5000);
+        }
+
+        setInterval(createSnowflake, 100);
+
+        // Open Gift Function
+        function openGift() {
+            const gift = document.getElementById('gift');
+            const letter = document.getElementById('letter');
+            const music = document.getElementById('bgMusic');
+            
+            // Start the music
+            music.play();
+
+            // Hide gift, show letter
+            gift.style.display = 'none';
+            letter.style.display = 'block';
+            
+            // Intensify snow for a moment
+            for(let i=0; i<40; i++) {
+                setTimeout(createSnowflake, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
